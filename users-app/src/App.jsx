@@ -9,21 +9,12 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [selectedUser, setSelectedUser] = useState(null);
   const [favorites, setFavorites] = useState([]);
-  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
     loadUsers();
     const favs = JSON.parse(localStorage.getItem("favorites") || "[]");
     setFavorites(favs);
-    const dm = localStorage.getItem("darkMode") === "true";
-    setDarkMode(dm);
-    document.documentElement.classList.toggle("dark", dm);
   }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    localStorage.setItem("darkMode", darkMode);
-  }, [darkMode]);
 
   async function loadUsers() {
     try {
@@ -61,12 +52,6 @@ export default function App() {
           👤 Users
         </h1>
         <div className="flex gap-2">
-          <button
-            className="bg-yellow-500 text-white px-4 py-2 rounded"
-            onClick={() => setDarkMode(!darkMode)}
-          >
-            {darkMode ? '☀️ Light' : '🌙 Dark'}
-          </button>
           <button
             className="bg-green-500 text-white px-4 py-2 rounded"
             onClick={() => {
